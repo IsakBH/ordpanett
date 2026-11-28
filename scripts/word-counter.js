@@ -26,13 +26,17 @@ function count_words_and_characters(text) {
 // hører etter endring på selection, og oppdaterer counteren. dette gjør ikke word og google docs! opn=bedre og kulere
 document.addEventListener("selectionchange", () => {
     const selection = document.getSelection();
-    const selection_range_is_collapsed = selection.getRangeAt(0).collapsed;
-    if (!selection_range_is_collapsed) {
-        const selection_string = selection.toString();
-        update_word_and_character_counters(selection_string)
-    } else {
-        update_word_and_character_counters(main_editor_text_input.innerText);
+    try {
+        const selection_range_is_collapsed = selection.getRangeAt(0).collapsed;
+        if (!selection_range_is_collapsed) {
+            const selection_string = selection.toString();
+            update_word_and_character_counters(selection_string)
+        } else {
+            update_word_and_character_counters(main_editor_text_input.innerText);
+        }
+        get_text_selection_formatting_info();
     }
-
-    get_text_selection_formatting_info();
+    catch {
+        return;
+    };
 });

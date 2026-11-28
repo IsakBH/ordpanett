@@ -182,6 +182,20 @@ function show_select_document_message(){
     console.log("Spør bruker om å velge et dokument")
 }
 
+function search_in_document_list(e) {
+    const search_term = e.target.value.toLowerCase()
+    const document_lis = document.querySelectorAll('#document-manager-document-list li');
+
+    document_lis.forEach((document_li) => {
+        const document_title = document_li.querySelector('span').textContent.toLowerCase();
+        if (document_title.includes(search_term)) {
+            document_li.style.display = '';
+        } else {
+            document_li.style.display = 'none';
+        }
+    })
+}
+
 new_local_document_form.addEventListener('submit', (event) => {
     event.preventDefault();
     create_new_local_document();
@@ -191,4 +205,8 @@ new_local_document_form.addEventListener('submit', (event) => {
 delete_document_form.addEventListener('submit', (event) => {
     event.preventDefault();
     delete_document();
+})
+
+document_manager_search_button.addEventListener('input', function(e) {
+    search_in_document_list(e);
 })

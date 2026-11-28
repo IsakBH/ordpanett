@@ -161,6 +161,7 @@ function check_url_for_document() {
         active_document = document_uuid_param;
     } else {
         console.log("Fant ingen dokumenter i URL GET parametere");
+        show_select_document_message();
     }
 }
 
@@ -168,5 +169,4 @@ window.onload = () => {
     update_word_and_character_counters(main_editor_text_input.innerText);
     load_document_list_from_localstorage();
     check_url_for_document();
-    show_select_document_message();
 }
